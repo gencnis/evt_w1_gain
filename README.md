@@ -1,59 +1,29 @@
-# evt_w1_gain
+# Missing Data Imputation Methods
 
-Graduate course work for **Missing Data Imputation Methods**  
-Selçuk University, Computer Engineering MSc Program
+Coursework for the Missing Data Imputation Methods course at Selçuk University.
 
-## Topic
+The assignments focus on GAIN (Generative Adversarial Imputation Nets), based on the paper by Yoon, Jordon and van der Schaar (2018).
 
-**Missing Data Imputation with Generative Adversarial Networks (GAIN)**  
-Adversarial Generative Missing Data Imputation with GAIN
+## Assignments
 
-### Primary Paper
+### Assignment 01 - GAIN
 
-Yoon, J., Jordon, J., & van der Schaar, M. (2018).  
-*GAIN: Missing Data Imputation using Generative Adversarial Nets.*  
-Proceedings of the 35th International Conference on Machine Learning.
+The first assignment covers the GAIN algorithm and its experimental evaluation.
 
-## Scope
+I compared GAIN with KNN and MICE-style imputation on UCI Spambase. The experiments also include checks on the official implementation, evaluation differences and reproducibility.
 
-The project covers:
+Folder: `assignment_01/`
 
-- Missing data fundamentals
-- Generative Adversarial Networks
-- GAIN architecture
-- Generator and discriminator
-- Observation mask
-- Hint mechanism
-- Adversarial and reconstruction losses
-- Training and inference procedures
-- Strengths and limitations of GAIN
-- Experimental comparison with KNN and MICE
+### Assignment 02 - GAIN Paper Analysis
 
-## Planned Experiment
+The second assignment focuses on the research paper and its experimental results.
 
-- Dataset: UCI Spambase
-- Missingness mechanism: MCAR
-- Missing rate: 20%
-- Methods:
-  - GAIN
-  - KNN Imputation
-  - MICE / Iterative Imputation
-- Same missingness mask for all methods
-- Primary metric: RMSE on artificially masked values
-- Additional evaluation: runtime and repeated runs with different random seeds
+The new experiments will examine different missingness mechanisms and the relationship between imputation error and prediction performance.
 
-## Repository Structure
+The work will be organized into separate phases for analysis, experiments and presentation.
 
-- `00_guidelines/` - Course guidelines
-- `01_sources/` - Academic papers and references
-- `02_reading_notes/` - Reading notes
-- `03_experiments/` - Experimental code, data and results
-- `04_figures_tables/` - Figures and tables
-- `05_report/` - Report drafts
-- `06_video/` - Video-related files
+Folder: `assignment_02/` (in progress)
 
-## Deadline
+## Reference
 
-Official deadline: **20 October 2026**
-
-Internal target: **3 October 2026**
+Yoon, J., Jordon, J., & van der Schaar, M. (2018). *GAIN: Missing Data Imputation using Generative Adversarial Nets.* ICML.

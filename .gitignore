@@ -33,3 +33,15 @@ Thumbs.db
 *.tmp
 *.log
 ~$*
+
+# Assignment 01
+assignment_01/03_experiments/data/*
+assignment_01/01_sources/*.pdf
+assignment_01/05_report/*.docx
+assignment_01/05_report/*.pdf
+assignment_01/06_video/*
+
+# Assignment 02
+assignment_02/**/data/*.npz
+assignment_02/**/data/*.csv
+assignment_02/**/video/*.mp4

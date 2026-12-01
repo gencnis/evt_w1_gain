@@ -147,24 +147,6 @@ tutarlı biçimde çözmemiş, buna karşılık hata değişkenliğini ve hesapl
 maliyetini artırmıştır. Bu nedenle final karşılaştırmada baştan belirlenen
 `max_iter=10` MICE-style baseline korunmuş, 50 iterasyonluk deney yalnızca
 duyarlılık analizi olarak raporlanmıştır.
-EOFcat >> 05_report/report_draft.md <<'EOF'
-
-### MICE Yakınsama Duyarlılık Analizi
-
-Final karşılaştırmada kullanılan MICE-style IterativeImputer, `max_iter=10`
-ayarında tüm seed'lerde early-stopping yakınsama uyarısı üretmiştir. Bu nedenle
-sonucun iterasyon sınırına duyarlı olup olmadığını değerlendirmek amacıyla aynı
-10 maske üzerinde `max_iter=50` ile ek bir duyarlılık deneyi yapılmıştır.
-
-Bu deneyde ortalama RMSE 0.053365, standart sapma 0.003485 ve ortalama çalışma
-süresi 69.05 saniye olarak ölçülmüştür. On koşunun sekizinde yakınsama uyarısı
-devam etmiştir.
-
-Dolayısıyla iterasyon sınırının 10'dan 50'ye çıkarılması yakınsama sorununu
-tutarlı biçimde çözmemiş, buna karşılık hata değişkenliğini ve hesaplama
-maliyetini artırmıştır. Bu nedenle final karşılaştırmada baştan belirlenen
-`max_iter=10` MICE-style baseline korunmuş, 50 iterasyonluk deney yalnızca
-duyarlılık analizi olarak raporlanmıştır.
 
 ### Final KNN, MICE ve GAIN Karşılaştırması
 
