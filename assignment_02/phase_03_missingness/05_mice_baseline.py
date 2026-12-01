@@ -22,6 +22,7 @@ def main():
         choices=["mcar", "mar", "mnar"],
         required=True,
     )
+    parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
     mechanism = args.mechanism
@@ -29,10 +30,10 @@ def main():
     with np.load(DATA_DIR / "spambase_split.npz") as data:
         X_test = data["X_test"]
 
-    with np.load(DATA_DIR / f"{mechanism}_seed0.npz") as data:
+    with np.load(DATA_DIR / f"{mechanism}_seed{args.seed}.npz") as data:
         test_mask = data["test_mask"]
 
-    with np.load(DATA_DIR / f"{mechanism}_inputs_seed0.npz") as data:
+    with np.load(DATA_DIR / f"{mechanism}_inputs_seed{args.seed}.npz") as data:
         X_train_missing = data["X_train_missing"]
         X_test_missing = data["X_test_missing"]
         col_min = data["col_min"]
@@ -40,7 +41,7 @@ def main():
 
     imputer = IterativeImputer(
         max_iter=10,
-        random_state=0,
+        random_state=args.seed,
         initial_strategy="mean",
         skip_complete=True,
     )
@@ -76,7 +77,7 @@ def main():
     result = {
         "mechanism": mechanism.upper(),
         "method": "MICE-style",
-        "seed": 0,
+        "seed": args.seed,
         "test_rmse": float(rmse),
         "runtime_seconds": round(runtime, 3),
         "hidden_test_cells": int(hidden.sum()),
@@ -85,7 +86,7 @@ def main():
     }
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    output = RESULTS_DIR / f"mice_{mechanism}_seed0.csv"
+    output = RESULTS_DIR / f"mice_{mechanism}_seed{args.seed}.csv"
 
     pd.DataFrame([result]).to_csv(output, index=False)
 

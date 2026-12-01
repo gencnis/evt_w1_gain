@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -7,12 +8,16 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+
     with np.load(DATA_DIR / "spambase_split.npz") as data:
         X_train = data["X_train"]
         X_test = data["X_test"]
 
     for mechanism in ("mcar", "mar", "mnar"):
-        with np.load(DATA_DIR / f"{mechanism}_seed0.npz") as data:
+        with np.load(DATA_DIR / f"{mechanism}_seed{args.seed}.npz") as data:
             train_mask = data["train_mask"]
             test_mask = data["test_mask"]
 
@@ -41,7 +46,7 @@ def main():
             & test_mask
         )
 
-        output = DATA_DIR / f"{mechanism}_inputs_seed0.npz"
+        output = DATA_DIR / f"{mechanism}_inputs_seed{args.seed}.npz"
 
         np.savez_compressed(
             output,

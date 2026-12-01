@@ -1,0 +1,2 @@
+mechanism,method,seed,test_rmse,runtime_seconds,hidden_test_cells,iterations,convergence_warnings
+MCAR,MICE-style,3,0.05984876774687862,5.506,10499,10,1

@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -54,6 +55,10 @@ def create_mask(X, feature_names, mechanism, seed):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+
     with np.load(DATA_DIR / "spambase_split.npz") as data:
         X_train = data["X_train"]
         X_test = data["X_test"]
@@ -63,11 +68,11 @@ def main():
 
     for mechanism in ("MCAR", "MAR", "MNAR"):
         train_mask = create_mask(
-            X_train, feature_names, mechanism, seed=0
+            X_train, feature_names, mechanism, seed=args.seed
         )
 
         test_mask = create_mask(
-            X_test, feature_names, mechanism, seed=10000
+            X_test, feature_names, mechanism, seed=args.seed + 10000
         )
 
         assert train_mask[:, col].all()
@@ -79,7 +84,7 @@ def main():
         assert (~train_mask).sum() == round(X_train.size * MISSING_RATE)
         assert (~test_mask).sum() == round(X_test.size * MISSING_RATE)
 
-        output = DATA_DIR / f"{mechanism.lower()}_seed0.npz"
+        output = DATA_DIR / f"{mechanism.lower()}_seed{args.seed}.npz"
 
         np.savez_compressed(
             output,

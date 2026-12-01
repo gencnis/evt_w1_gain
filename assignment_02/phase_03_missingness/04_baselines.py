@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 from time import perf_counter
 
@@ -12,6 +13,10 @@ RESULTS_DIR = ROOT / "results"
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+
     with np.load(DATA_DIR / "spambase_split.npz") as data:
         X_test = data["X_test"]
 
@@ -23,10 +28,10 @@ def main():
     }
 
     for mechanism in ("mcar", "mar", "mnar"):
-        with np.load(DATA_DIR / f"{mechanism}_seed0.npz") as data:
+        with np.load(DATA_DIR / f"{mechanism}_seed{args.seed}.npz") as data:
             test_mask = data["test_mask"]
 
-        with np.load(DATA_DIR / f"{mechanism}_inputs_seed0.npz") as data:
+        with np.load(DATA_DIR / f"{mechanism}_inputs_seed{args.seed}.npz") as data:
             X_train_missing = data["X_train_missing"]
             X_test_missing = data["X_test_missing"]
             col_min = data["col_min"]
@@ -59,7 +64,7 @@ def main():
             results.append({
                 "mechanism": mechanism.upper(),
                 "method": name,
-                "seed": 0,
+                "seed": args.seed,
                 "test_rmse": float(rmse),
                 "runtime_seconds": round(runtime, 3),
                 "hidden_test_cells": int(hidden.sum()),
@@ -72,7 +77,7 @@ def main():
 
     RESULTS_DIR.mkdir(exist_ok=True)
 
-    output = RESULTS_DIR / "baseline_seed0.csv"
+    output = RESULTS_DIR / f"baseline_seed{args.seed}.csv"
     pd.DataFrame(results).to_csv(output, index=False)
 
     print(f"\nSaved: {output}")

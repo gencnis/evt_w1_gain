@@ -1,0 +1,2 @@
+mechanism,method,seed,iterations,test_rmse,runtime_seconds,hidden_test_cells,device
+MNAR,GAIN,3,10000,0.07360114308229622,24.419,10499,cuda
